@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Syarat · AOKI Market</title>
+    <meta property="og:title" content="AOKI Market" />
+    <meta property="og:image" content="../assets/logo/og-image.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.dataset.theme = localStorage.getItem("aoki.theme") || "light"</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body data-base="../">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <article class="prose">
+        <div lang="id" data-lang="id">
+  <h1 class="page-title">Syarat Layanan</h1><p class="notice">TODO pemilik: tinjau dan sesuaikan teks ini dengan kebijakan resmi toko.</p>
+  <h2>1. Layanan</h2><p>AOKI Market menjual produk digital yang dikirim secara elektronik setelah pembayaran terkonfirmasi.</p>
+  <h2>2. Pesanan</h2><p>Pembeli bertanggung jawab atas kebenaran data, termasuk ID Discord tujuan pengiriman.</p>
+  <h2>3. Pembayaran</h2><p>Pembayaran melalui QRIS dikenai fee 0,7%. Pembayaran memakai saldo toko tidak dikenai fee.</p>
+  <h2>4. Penggunaan</h2><p>Produk hanya boleh digunakan sesuai hukum yang berlaku dan ketentuan penyedia aslinya.</p>
+  <h2>5. Perubahan</h2><p>Syarat ini dapat diperbarui sewaktu-waktu. Versi terbaru selalu ada di halaman ini.</p></div>
+        <div lang="en" data-lang="en" hidden>
+  <h1 class="page-title">Terms of Service</h1><p class="notice">TODO owner: review and adjust this text to match the store's official policy.</p>
+  <h2>1. Service</h2><p>AOKI Market sells digital products delivered electronically once payment is confirmed.</p>
+  <h2>2. Orders</h2><p>Buyers are responsible for accurate details, including the Discord ID used for delivery.</p>
+  <h2>3. Payment</h2><p>QRIS payments carry a 0.7% fee. Store balance payments carry no fee.</p>
+  <h2>4. Use</h2><p>Products may only be used in line with applicable law and the original provider's terms.</p>
+  <h2>5. Changes</h2><p>These terms may be updated at any time. The latest version is always on this page.</p></div>
+      </article>
+    </main>
+    <script>
+      function syncLang() { document.querySelectorAll("[data-lang]").forEach((el) => (el.hidden = el.dataset.lang !== I18N.lang)) }
+      document.addEventListener("DOMContentLoaded", syncLang)
+      document.addEventListener("langchange", syncLang)
+    </script>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script src="../data/products.js"></script>
+    <script src="../data/strings.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+
+  </body>
+</html>

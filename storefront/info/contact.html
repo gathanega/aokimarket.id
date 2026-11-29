@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kontak · AOKI Market</title>
+    <meta property="og:title" content="AOKI Market" />
+    <meta property="og:image" content="../assets/logo/og-image.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.dataset.theme = localStorage.getItem("aoki.theme") || "light"</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body data-base="../">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="narrow">
+        <div class="page-head"><h1 class="page-title" data-i18n="contact.title"></h1><p class="muted" data-i18n="contact.lead"></p></div>
+        <div class="help-actions" data-help style="margin-bottom:1.5rem"></div>
+        <form class="card stack" id="contact-form" novalidate>
+          <div class="field"><label class="label" for="c-name" data-i18n="co.name"></label><input class="input" id="c-name" autocomplete="name" /></div>
+          <div class="field"><label class="label" for="c-msg" data-i18n="contact.msg"></label><textarea class="input" id="c-msg" rows="5" aria-describedby="c-err"></textarea><p class="field-err" id="c-err"></p></div>
+          <button type="submit" class="btn" data-i18n="contact.send"></button>
+          <p class="notice" id="c-unset" hidden data-i18n="contact.unset"></p>
+        </form>
+      </div>
+    </main>
+    <script>
+      window.addEventListener("load", () => {
+        const f = document.getElementById("contact-form")
+        const mail = window.STORE_CONTACT.email
+        document.getElementById("c-unset").hidden = !!mail
+        document.querySelectorAll("[data-help] .btn").forEach((b) => b.classList.replace("btn-invert", "btn"))
+        document.querySelectorAll("[data-help] .btn-invert-ghost").forEach((b) => b.classList.replace("btn-invert-ghost", "btn-ghost"))
+        f.addEventListener("submit", (e) => {
+          e.preventDefault()
+          const msg = f.querySelector("#c-msg")
+          const err = f.querySelector("#c-err")
+          err.textContent = msg.value.trim() ? "" : I18N.t("err.required")
+          msg.setAttribute("aria-invalid", !msg.value.trim())
+          if (!msg.value.trim()) return msg.focus()
+          if (!mail) return
+          location.href = "mailto:" + mail + "?subject=" + encodeURIComponent("AOKI Market - " + f.querySelector("#c-name").value) + "&body=" + encodeURIComponent(msg.value)
+          UI.toast(I18N.t("toast.sent"))
+        })
+      })
+    </script>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script src="../data/products.js"></script>
+    <script src="../data/strings.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+
+  </body>
+</html>

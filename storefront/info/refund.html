@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kebijakan Refund · AOKI Market</title>
+    <meta property="og:title" content="AOKI Market" />
+    <meta property="og:image" content="../assets/logo/og-image.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.dataset.theme = localStorage.getItem("aoki.theme") || "light"</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body data-base="../">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <article class="prose">
+        <div lang="id" data-lang="id">
+  <h1 class="page-title">Kebijakan Refund</h1><p class="notice">TODO pemilik: tinjau dan sesuaikan teks ini dengan kebijakan resmi toko.</p>
+  <h2>Kapan refund berlaku</h2><p>Refund atau penggantian diberikan jika produk tidak terkirim atau tidak berfungsi saat diterima, dan dilaporkan dalam jangka waktu yang ditentukan pemilik toko.</p>
+  <h2>Cara mengajukan</h2><p>Hubungi kami dengan menyertakan ID pesanan (contoh: AOKI-20260101-ABCDE) dan penjelasan masalah.</p>
+  <h2>Bentuk refund</h2><p>Refund dapat berupa penggantian item atau pengembalian ke saldo toko.</p></div>
+        <div lang="en" data-lang="en" hidden>
+  <h1 class="page-title">Refund Policy</h1><p class="notice">TODO owner: review and adjust this text to match the store's official policy.</p>
+  <h2>When refunds apply</h2><p>A refund or replacement is given when a product is not delivered or does not work on receipt, and is reported within the period set by the store owner.</p>
+  <h2>How to request</h2><p>Contact us with your order ID (e.g. AOKI-20260101-ABCDE) and a description of the issue.</p>
+  <h2>Refund form</h2><p>Refunds may be an item replacement or a credit to your store balance.</p></div>
+      </article>
+    </main>
+    <script>
+      function syncLang() { document.querySelectorAll("[data-lang]").forEach((el) => (el.hidden = el.dataset.lang !== I18N.lang)) }
+      document.addEventListener("DOMContentLoaded", syncLang)
+      document.addEventListener("langchange", syncLang)
+    </script>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script src="../data/products.js"></script>
+    <script src="../data/strings.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+
+  </body>
+</html>

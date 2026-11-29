@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Masuk · AOKI Market</title>
+    <meta property="og:title" content="AOKI Market" />
+    <meta property="og:image" content="assets/logo/og-image.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.dataset.theme = localStorage.getItem("aoki.theme") || "light"</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body data-base="">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <div class="narrow" style="width:min(440px,100% - 2rem)">
+        <div class="page-head"><h1 class="page-title" id="si-title" data-i18n="signin.title"></h1><p class="muted" data-i18n="signin.lead"></p></div>
+        <form class="card stack" id="signin-form" novalidate>
+          <div class="field" id="si-name-field" hidden><label class="label" for="si-name" data-i18n="co.name"></label><input class="input" id="si-name" type="text" autocomplete="name" maxlength="60" /></div>
+          <div class="field"><label class="label" for="si-email" data-i18n="co.email"></label><input class="input" id="si-email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label class="label" for="si-pass" data-i18n="signin.password"></label><input class="input" id="si-pass" type="password" autocomplete="current-password" minlength="8" required /><p class="small muted" id="si-pass-help" data-i18n="auth.passHelp" hidden></p></div>
+          <p class="field-err" id="si-err" role="alert"></p>
+          <button type="submit" class="btn btn-block" id="si-submit" data-i18n="signin.submit"></button>
+          <p class="small" style="text-align:center"><span id="si-switch-text" data-i18n="auth.noAccount"></span> <button type="button" class="link-btn" id="si-switch" data-i18n="auth.register"></button></p>
+        </form>
+      </div>
+    </main>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const $ = (id) => document.getElementById(id)
+        const { t } = I18N
+        const next = new URLSearchParams(location.search).get("next")
+        const go = () => location.replace(next && /^[a-z0-9-]+\.html$/i.test(next) ? next : "saldo.html")
+        let register = location.hash === "#daftar"
+
+        function mode() {
+          $("si-name-field").hidden = !register
+          $("si-pass-help").hidden = !register
+          $("si-pass").autocomplete = register ? "new-password" : "current-password"
+          for (const [id, a, b] of [["si-title", "auth.registerTitle", "signin.title"], ["si-submit", "auth.register", "signin.submit"], ["si-switch-text", "auth.haveAccount", "auth.noAccount"], ["si-switch", "signin.submit", "auth.register"]]) {
+            $(id).dataset.i18n = register ? a : b
+            $(id).textContent = t($(id).dataset.i18n)
+          }
+          $("si-err").textContent = ""
+        }
+
+        $("si-switch").addEventListener("click", () => {
+          register = !register
+          mode()
+          ;(register ? $("si-name") : $("si-email")).focus()
+        })
+
+        $("signin-form").addEventListener("submit", async (e) => {
+          e.preventDefault()
+          const btn = $("si-submit")
+          btn.disabled = true
+          $("si-err").textContent = ""
+          try {
+            if (register) await Auth.register($("si-name").value, $("si-email").value, $("si-pass").value)
+            else await Auth.login($("si-email").value, $("si-pass").value)
+            go()
+          } catch (err) {
+            $("si-err").textContent = err.message
+            btn.disabled = false
+          }
+        })
+
+        mode()
+        Auth.ready.then(() => Auth.user && go())
+      })
+    </script>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script src="data/products.js"></script>
+    <script src="data/strings.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+
+  </body>
+</html>

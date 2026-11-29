@@ -1,0 +1,29 @@
+{
+  "name": "qris-dinamis",
+  "version": "1.0.0",
+  "description": "QRIS statis ke dinamis (EMVCo) dengan deteksi pembayaran dari notifikasi, webhook HMAC, dan notifikasi Discord",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node contoh.js",
+    "test": "node contoh.js"
+  },
+  "keywords": [
+    "qris",
+    "emvco",
+    "qr-code",
+    "indonesia",
+    "payment",
+    "gopay"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

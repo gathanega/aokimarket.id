@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privasi · AOKI Market</title>
+    <meta property="og:title" content="AOKI Market" />
+    <meta property="og:image" content="../assets/logo/og-image.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.dataset.theme = localStorage.getItem("aoki.theme") || "light"</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+  </head>
+  <body data-base="../">
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main" class="page">
+      <article class="prose">
+        <div lang="id" data-lang="id">
+  <h1 class="page-title">Kebijakan Privasi</h1><p class="notice">TODO pemilik: tinjau dan sesuaikan teks ini dengan kebijakan resmi toko.</p>
+  <h2>Data yang kami kumpulkan</h2><p>Nama, email, dan ID Discord yang Anda isi saat checkout, serta riwayat pesanan.</p>
+  <h2>Penggunaan data</h2><p>Data dipakai hanya untuk memproses dan mengirim pesanan serta memberi bantuan.</p>
+  <h2>Penyimpanan</h2><p>Pada tahap ini keranjang, saldo, dan riwayat pesanan disimpan di browser Anda (localStorage).</p>
+  <h2>Hak Anda</h2><p>Anda dapat meminta data Anda dihapus dengan menghubungi kami.</p></div>
+        <div lang="en" data-lang="en" hidden>
+  <h1 class="page-title">Privacy Policy</h1><p class="notice">TODO owner: review and adjust this text to match the store's official policy.</p>
+  <h2>Data we collect</h2><p>The name, email and Discord ID you enter at checkout, plus your order history.</p>
+  <h2>How we use it</h2><p>Only to process and deliver orders and to provide support.</p>
+  <h2>Storage</h2><p>At this stage your cart, balance and order history are stored in your browser (localStorage).</p>
+  <h2>Your rights</h2><p>You can ask us to delete your data by contacting us.</p></div>
+      </article>
+    </main>
+    <script>
+      function syncLang() { document.querySelectorAll("[data-lang]").forEach((el) => (el.hidden = el.dataset.lang !== I18N.lang)) }
+      document.addEventListener("DOMContentLoaded", syncLang)
+      document.addEventListener("langchange", syncLang)
+    </script>
+
+    <footer class="site-footer" id="site-footer"></footer>
+    <script src="../data/products.js"></script>
+    <script src="../data/strings.js"></script>
+    <script src="../js/i18n.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+
+  </body>
+</html>

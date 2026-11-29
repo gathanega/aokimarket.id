@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin QRIS · AOKI Market</title>
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 1.5rem; background: #f6f6f4; color: #111 }
+      h1 { margin: 0 0 1rem; font-size: 1.4rem }
+      h2 { font-size: 1.1rem; margin: 2rem 0 .5rem }
+      form, .bar { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem }
+      input, button { font: inherit; padding: .45rem .7rem; border: 1px solid #111; border-radius: 6px; background: #fff }
+      button { cursor: pointer; background: #111; color: #fff }
+      button.ghost { background: #fff; color: #111 }
+      table { width: 100%; border-collapse: collapse; background: #fff }
+      th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top }
+      th { background: #eee; font-weight: 600 }
+      .s-pending { color: #b45309; font-weight: 600 }
+      .s-paid { color: #15803d; font-weight: 600 }
+      .s-expired, .s-cancelled { color: #888 }
+      .err { color: #b91c1c }
+      .muted { color: #666 }
+      code { font-size: 12px }
+    </style>
+  </head>
+  <body>
+    <h1>Admin QRIS</h1>
+    <form id="login">
+      <label for="key">ADMIN_KEY</label>
+      <input id="key" type="password" autocomplete="current-password" required />
+      <button type="submit">Masuk</button>
+      <span class="err" id="err" role="alert"></span>
+    </form>
+    <div id="app" hidden>
+      <div class="bar">
+        <button type="button" class="ghost" id="reload">Muat ulang</button>
+        <span class="muted">Otomatis refresh tiap 5 detik</span>
+      </div>
+      <table>
+        <thead><tr><th>Dibuat</th><th>Order</th><th>Tagihan</th><th>Kode unik</th><th>Status</th><th>Sumber</th><th>Aksi</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <h2>Notifikasi masuk (/api/ingest)</h2>
+      <table>
+        <thead><tr><th>Waktu</th><th>Aplikasi</th><th>Teks</th><th>Nominal terbaca</th><th>Cocok</th></tr></thead>
+        <tbody id="notifs"></tbody>
+      </table>
+    </div>
+    <script>
+      const $ = (s) => document.querySelector(s)
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c])
+      const rp = (n) => "Rp" + Number(n).toLocaleString("id-ID")
+      const dt = (s) => (s ? new Date(s).toLocaleString("id-ID") : "")
+      let key = sessionStorage.getItem("aoki.adminKey") || ""
+      let timer = 0
+      if (location.protocol === "file:") {
+        document.body.innerHTML = `<h1>Admin QRIS</h1><p class="err">Halaman ini dibuka sebagai file, jadi tidak tersambung ke server.</p><p>Jalankan <code>npm start</code> di folder storefront, lalu buka <a href="http://localhost:8080/admin-qris.html">http://localhost:8080/admin-qris.html</a></p>`
+        throw new Error("file://")
+      }
+
+      async function call(path, method = "GET") {
+        const res = await fetch(path, { method, headers: { "x-api-key": key } })
+        const json = await res.json().catch(() => ({}))
+        if (!res.ok || !json.success) throw new Error(json.error || "Gagal")
+        return json.data
+      }
+
+      async function load() {
+        try {
+          const { transactions, notifications } = await call("/api/admin/transactions")
+          $("#err").textContent = ""
+          $("#login").hidden = true
+          $("#app").hidden = false
+          $("#rows").innerHTML =
+            transactions
+              .map(
+                (t) => `<tr>
+                <td>${dt(t.created_at)}</td>
+                <td>${t.kind === "topup" ? "<strong>Isi saldo</strong> " + esc(t.user_email) : esc(t.order_id || "-")}<br><span class="muted">${esc(t.description)}</span></td>
+                <td><strong>${rp(t.amount)}</strong></td>
+                <td>${rp(t.unique_code)}</td>
+                <td class="s-${t.status}">${t.review ? "perlu cek" : t.status}${t.paid_at ? "<br><span class=muted>" + dt(t.paid_at) + "</span>" : ""}</td>
+                <td>${esc(t.transaction?.issuer || "")}</td>
+                <td>${t.status === "pending" ? `<button data-act="paid" data-id="${t.token}">Tandai lunas</button> <button class="ghost" data-act="cancel" data-id="${t.token}">Batal</button>` : ""}</td>
+              </tr>`,
+              )
+              .join("") || `<tr><td colspan="7" class="muted">Belum ada transaksi</td></tr>`
+          $("#notifs").innerHTML =
+            notifications
+              .map((n) => `<tr><td>${dt(n.at)}</td><td>${esc(n.app_name)}</td><td>${esc(n.text)}</td><td>${n.amounts.map(rp).join(", ")}</td><td>${n.matched ? "ya" : "tidak"}</td></tr>`)
+              .join("") || `<tr><td colspan="5" class="muted">Belum ada notifikasi</td></tr>`
+        } catch (e) {
+          $("#err").textContent = e.message
+          $("#login").hidden = false
+          $("#app").hidden = true
+          clearInterval(timer)
+        }
+      }
+
+      function start() {
+        clearInterval(timer)
+        load()
+        timer = setInterval(load, 5000)
+      }
+
+      $("#login").addEventListener("submit", (e) => {
+        e.preventDefault()
+        key = $("#key").value.trim().replace(/^ADMIN_KEY=/, "")
+        sessionStorage.setItem("aoki.adminKey", key)
+        start()
+      })
+      $("#reload").addEventListener("click", load)
+      $("#rows").addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-act]")
+        if (!b) return
+        if (b.dataset.act === "paid" && !confirm("Pastikan uang sudah masuk ke akun merchant. Tandai lunas?")) return
+        b.disabled = true
+        try {
+          await call(`/api/admin/transactions/${b.dataset.id}/${b.dataset.act}`, "POST")
+        } catch (err) {
+          alert(err.message)
+        }
+        load()
+      })
+      if (key) start()
+    </script>
+  </body>
+</html>

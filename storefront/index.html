@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AOKI Market · Bayar, langsung terima</title>
+    <meta name="description" content="Toko digital AOKI Market. Pilih produk, bayar QRIS atau saldo, pesanan langsung dikirim ke DM Discord." />
+    <meta property="og:title" content="AOKI Market" />
+    <meta property="og:description" content="Bayar, langsung terima." />
+    <meta property="og:image" content="assets/logo/og-image.svg" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.dataset.theme = localStorage.getItem("aoki.theme") || "light"</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 class="hero-title">
+              <span class="line" data-i18n="hero.title1"></span>
+              <span class="line"><span data-i18n="hero.title2"></span> <span class="ring" data-i18n="hero.title3"></span></span>
+            </h1>
+            <p class="hero-lead" data-i18n="hero.lead"></p>
+            <div class="hero-cta">
+              <a class="btn" href="#produk" data-i18n="hero.cta"></a>
+              <a class="btn btn-ghost" href="#cara-kerja" data-i18n="hero.cta2"></a>
+            </div>
+          </div>
+          <div class="hero-stage" id="hero-stage" tabindex="0" role="img" aria-label="AOKI">
+            <span class="hero-hint" id="hero-hint"></span>
+            <span class="hero-tick tr" aria-hidden="true">+</span>
+            <span class="hero-tick bl" aria-hidden="true">+</span>
+            <span data-logo="hero-logo" style="display: contents"></span>
+            <span class="hero-word" aria-hidden="true">AOKI</span>
+            <span class="hero-lens" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-label="Kategori">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+
+      <section class="section" id="stats" hidden>
+        <div class="wrap"><div class="stats-row"></div></div>
+      </section>
+
+      <section class="section" id="produk">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="catalog.title"></h2>
+            <p class="lead muted" data-i18n="catalog.lead"></p>
+          </div>
+          <div class="catalog-controls">
+            <div class="chips" id="cat-chips" role="group" aria-label="Kategori"></div>
+            <label class="search-wrap">
+              <span class="sr-only" data-i18n="catalog.search"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5" /><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" /></svg>
+              <input class="input" type="search" id="search" data-i18n-ph="catalog.search" autocomplete="off" />
+            </label>
+            <label class="sort-wrap">
+              <span class="sr-only" data-i18n="catalog.sort"></span>
+              <select class="select" id="sort">
+                <option value="default" data-i18n="catalog.sortDefault"></option>
+                <option value="asc" data-i18n="catalog.sortAsc"></option>
+                <option value="desc" data-i18n="catalog.sortDesc"></option>
+              </select>
+            </label>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section" id="cara-kerja">
+        <div class="wrap">
+          <div class="section-head"><h2 class="section-title" data-i18n="how.title"></h2></div>
+          <ol class="steps" style="list-style: none; margin: 0; padding: 0">
+            <li class="step">
+              <div class="step-art">
+                <span class="step-num">1</span>
+                <ul class="tiers">
+                  <li class="tier"><span>10+</span>↓</li>
+                  <li class="tier"><span>15+</span>↓↓</li>
+                  <li class="tier"><span>30+</span>↓↓↓</li>
+                </ul>
+              </div>
+              <h3 data-i18n="how.s1"></h3>
+              <p class="muted" data-i18n="how.s1t"></p>
+            </li>
+            <li class="step">
+              <div class="step-art">
+                <span class="step-num">2</span>
+                <div class="mini-card"><span class="small muted">Total</span>QRIS / Saldo</div>
+                <span class="stamp" data-i18n="stamp.paid"></span>
+              </div>
+              <h3 data-i18n="how.s2"></h3>
+              <p class="muted" data-i18n="how.s2t"></p>
+            </li>
+            <li class="step">
+              <div class="step-art">
+                <span class="step-num">3</span>
+                <div class="mini-card"><span class="file-ic">pesanan.txt</span><span class="small muted">Discord DM</span></div>
+                <span class="stamp r" data-i18n="stamp.sent"></span>
+              </div>
+              <h3 data-i18n="how.s3"></h3>
+              <p class="muted" data-i18n="how.s3t"></p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top: 0">
+        <div class="wrap help">
+          <div>
+            <h2 data-i18n="help.title"></h2>
+            <p data-i18n="help.text"></p>
+          </div>
+          <div class="help-actions" data-help></div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="section-head"><h2 class="section-title" data-i18n="faq.title"></h2></div>
+          <div class="faq-grid">
+            <div class="card faq-group">
+              <h3 data-i18n="faq.g1"></h3>
+              <details class="faq-item"><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+              <details class="faq-item"><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+            </div>
+            <div class="card faq-group">
+              <h3 data-i18n="faq.g2"></h3>
+              <details class="faq-item"><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+              <details class="faq-item"><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+            </div>
+            <div class="card faq-group">
+              <h3 data-i18n="faq.g3"></h3>
+              <details class="faq-item"><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+              <details class="faq-item"><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" data-discord-banner>
+        <div class="banner">
+          <p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l6 5V5L7 10zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></svg>
+            <span data-i18n="banner.title"></span>
+          </p>
+          <a class="btn btn-sm" href="#" target="_blank" rel="noopener" data-i18n="banner.cta"></a>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="buy-modal" aria-labelledby="buy-title">
+      <div class="modal-head">
+        <button type="button" class="icon-btn" data-modal-close data-i18n-label="modal.close">✕</button>
+      </div>
+      <div class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-modal-act="add" data-i18n="modal.add"></button>
+        <button type="button" class="btn" data-modal-act="now" data-i18n="modal.buynow"></button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script src="data/products.js"></script>
+    <script src="data/strings.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/catalog.js"></script>
+  </body>
+</html>

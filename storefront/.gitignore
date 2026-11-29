@@ -1,0 +1,21 @@
+# Secrets and runtime data
+.env
+.env.*
+!.env.example
+data/qris-transactions.json
+data/*.json
+
+# Dependencies and logs
+node_modules/
+*.log
+npm-debug.log*
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
